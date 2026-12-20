@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0F3285">
+<meta name="theme-color" content="#050D24">
 <meta name="description" content="Racha de basquete 3x3 e 5x5: lista de presença, sorteio de times equilibrados, placar com fila de quem ganha fica, ranking e rateio da quadra.">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32"><link rel="icon" href="img/icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <title>Basket3 · Racha de basquete 3x3 e 5x5</title>
@@ -214,6 +214,91 @@ nav button.on:after{content:"";position:absolute;top:5px;width:16px;height:3px;b
  .hero h1{font-size:64px}
  #toast{left:calc(50% + 124px)}
 }
+
+/* ===== Visual Premium — Arena à noite, marfim e ouro (aprovado 20/12/2026) =====
+   Uma cor de marca: marinho quase preto + marfim + dourado fino; laranja só ação/ponto. */
+:root{--abyss:#050D24;--deep:#0B1E4B;--court:#12306E;--tx:#FFF6E8;--mut:#A8B4D4;--ink:#171106;
+--gold:#E8B84B;--gold2:#F3CE7A;
+--ini:#E8B84B;--rac:#FF7A1A;--gal:#E8B84B;--ran:#E8B84B;--con:#E8B84B;--mur:#E8B84B;
+--ini-d:#16336E;--rac-d:#16336E;--gal-d:#16336E;--ran-d:#16336E;--con-d:#16336E;--mur-d:#16336E;
+--ini-x:#050D24;--rac-x:#050D24;--gal-x:#050D24;--ran-x:#050D24;--con-x:#050D24;--mur-x:#050D24;
+--warn:#E8B84B;
+--glass:linear-gradient(180deg,rgba(255,246,232,.075),rgba(255,246,232,.02));
+--edge:rgba(232,184,75,.30);--well:rgba(3,8,20,.55);
+--sh:inset 0 1px 0 rgba(255,246,232,.10),0 22px 40px -26px rgba(0,0,0,.85)}
+body{background:
+ radial-gradient(90% 42% at 50% -8%,rgba(255,214,140,.20),transparent 62%),
+ radial-gradient(55% 30% at 12% -4%,rgba(232,184,75,.10),transparent 65%),
+ radial-gradient(55% 30% at 88% -4%,rgba(232,184,75,.10),transparent 65%),
+ linear-gradient(180deg,transparent 68%,rgba(122,74,22,.16) 100%),
+ linear-gradient(180deg,#0B1E4B 0%,#071637 42%,#050D24 100%) fixed}
+body:before{opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23E8B84B' stroke-width='3'%3E%3Ccircle cx='200' cy='400' r='70'/%3E%3Cpath d='M40 0v60a160 160 0 0 0 320 0V0'/%3E%3Crect x='140' y='0' width='120' height='150'/%3E%3Ccircle cx='200' cy='150' r='60'/%3E%3C/svg%3E") center 60px/min(720px,140vw) no-repeat}
+header{background:linear-gradient(180deg,rgba(11,30,75,.92),rgba(5,13,36,.72));border-bottom:1px solid rgba(232,184,75,.45)}
+.brand{color:var(--tx)}
+.ib{border-color:rgba(232,184,75,.35);color:var(--gold2)}
+.hero{background:
+ radial-gradient(85% 130% at 88% -10%,rgba(255,214,140,.30),transparent 55%),
+ radial-gradient(60% 90% at 0% 110%,rgba(255,122,26,.16),transparent 60%),
+ repeating-linear-gradient(90deg,rgba(255,246,232,.035) 0 2px,transparent 2px 54px) bottom/100% 34% no-repeat,
+ linear-gradient(180deg,transparent 62%,rgba(122,74,22,.28)),
+ linear-gradient(155deg,#16336E 0%,#0B1E4B 52%,#050D24 100%);
+border:1px solid rgba(232,184,75,.55);box-shadow:inset 0 1px 0 rgba(255,246,232,.22),0 26px 46px -26px rgba(0,0,0,.9)}
+.hero .ghost{-webkit-text-stroke:1.5px rgba(232,184,75,.35)}
+.hero .court{color:var(--gold);opacity:.30}
+.hero .tag{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--ink);border-color:rgba(255,246,232,.4)}
+.hero h1{color:var(--tx)}
+.hero p{color:rgba(255,246,232,.82)}
+.k{border-color:rgba(232,184,75,.30)}
+.k{padding-right:40px}
+.k b{color:var(--tx);font-size:clamp(25px,7.6vw,38px);white-space:nowrap}
+.k .ki{color:var(--gold);width:18px;height:18px;opacity:.85}
+.card{border-color:rgba(232,184,75,.30)}
+.card:before{background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.card.hot{border-color:rgba(255,154,61,.55)}
+.card h3{color:var(--tx)}
+.card h3 .cnt{background:var(--gold);color:var(--ink)}
+h2.sec{color:var(--tx)}
+h2.sec:before{background:linear-gradient(90deg,var(--gold),var(--rim))}
+.bdg{background:linear-gradient(160deg,var(--gold2),var(--gold) 60%,#B9822E);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 16px -8px rgba(232,184,75,.7)}
+.btn{border-color:rgba(232,184,75,.38);background:linear-gradient(180deg,rgba(232,184,75,.14),rgba(232,184,75,.05))}
+.btn svg{color:var(--gold)}
+.btn.pri{background:linear-gradient(180deg,var(--gold2),var(--gold) 42%,var(--rim) 100%);border-color:#FFC46A;color:#1A0C00;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 28px -12px rgba(255,122,26,.8)}
+.btn.area{background:linear-gradient(180deg,var(--gold2),var(--gold) 45%,var(--rim));border-color:#FFC46A;color:#1A0C00}
+.btn.wa{border-color:rgba(63,210,107,.45);background:linear-gradient(180deg,rgba(63,210,107,.16),rgba(63,210,107,.06))}
+.btn.wa svg{color:var(--wa)}
+.btn.dang{border-color:rgba(255,138,128,.45);background:linear-gradient(180deg,rgba(255,138,128,.14),rgba(255,138,128,.05))}
+.tog button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:var(--ink);box-shadow:0 6px 16px -8px rgba(232,184,75,.8)}
+.seg button.on{box-shadow:inset 0 0 0 1.5px var(--gold),0 6px 14px -8px rgba(0,0,0,.6)}
+input:focus{border-color:var(--gold)}
+.li{border-color:rgba(232,184,75,.24)}
+.av{background:rgba(232,184,75,.13);color:var(--gold2);border:1.5px solid rgba(232,184,75,.55)}
+.crest{border-radius:50%;border:2px solid rgba(232,184,75,.65)}
+.chip{border-color:rgba(232,184,75,.28)}
+.chip.live{background:var(--rim);border-color:var(--rim2);color:#1A0C00;box-shadow:0 0 0 0 rgba(255,122,26,.55);animation:livehalo 1.6s infinite}
+@keyframes livehalo{70%{box-shadow:0 0 0 7px rgba(255,122,26,0)}100%{box-shadow:0 0 0 0 rgba(255,122,26,0)}}
+.stars{color:var(--gold)}
+.match{border-color:rgba(232,184,75,.40);background:radial-gradient(90% 70% at 50% -10%,rgba(255,214,140,.14),transparent 60%),linear-gradient(180deg,#0B1E4B,#050D24)}
+.match.live{border-color:rgba(255,154,61,.75);box-shadow:var(--sh),0 0 0 1px rgba(255,122,26,.35),0 20px 50px -30px rgba(255,122,26,.8)}
+.clock .t{color:var(--gold2);text-shadow:0 0 22px rgba(232,184,75,.40)}
+.sc{border-color:var(--gold);color:var(--gold2);background:rgba(232,184,75,.09)}
+.bar i{background:linear-gradient(90deg,var(--rim),var(--rim2))}
+.board b{color:var(--tx)}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.22);color:var(--gold2)}100%{transform:scale(1)}}
+.win{background:radial-gradient(120% 120% at 50% 0%,rgba(232,184,75,.26),transparent 70%),rgba(232,184,75,.06);border-color:rgba(232,184,75,.55)}
+.win b{color:var(--gold2)}
+.pod{border-color:rgba(232,184,75,.30)}
+.prog i{background:linear-gradient(90deg,var(--gold),var(--rim2))}
+nav .in{background:rgba(5,13,36,.84);border:1px solid rgba(232,184,75,.38);box-shadow:0 18px 40px -16px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,246,232,.08)}
+nav button.on{background:rgba(255,122,26,.16);color:var(--rim2);box-shadow:inset 0 0 0 1px rgba(255,154,61,.35),0 0 18px -6px rgba(255,122,26,.8)}
+nav button.on:after{background:var(--rim)}
+.dlg .in{background:linear-gradient(180deg,#0B1E4B,#050D24);border-color:rgba(232,184,75,.40)}
+.dlg h3{color:var(--tx)}
+#toast{background:var(--tx);color:var(--ink)}
+.tv{background:radial-gradient(75% 55% at 50% -5%,rgba(255,214,140,.26),transparent 60%),radial-gradient(90% 70% at 50% 115%,rgba(122,74,22,.30),transparent 65%),linear-gradient(180deg,#0B1E4B,#050D24 78%)}
+.tv .tt{color:var(--gold2);text-shadow:0 0 34px rgba(232,184,75,.35)}
+.tv .board b{color:var(--tx)}
+.tv .crest{border-radius:50%}
+@media (prefers-reduced-motion:reduce){.chip.live{animation:none}}
 </style>
 </head>
 <body data-area="ini">
@@ -511,20 +596,20 @@ function makeDemo(){let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147
 function encerrarSilencioso(){const _t=window.toast,_r=window.render,_v=window.vib,_s=window.save;toast=()=>{};render=()=>{};vib=()=>{};save=()=>{};try{encerrar()}finally{toast=_t;render=_r;vib=_v;save=_s}}
 S=load();save();render();
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){let _swr=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_swr)return;_swr=true;location.reload()});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
 <script>
 window.BSK_CFG={app:'b3',nome:'Basket3',nomeHtml:'Basket<b>3</b>',
- bg:'#06122E',bg2:'#0B2466',act:'#FF7A1A',act2:'#FFA347',fb:"'Archivo',system-ui,sans-serif",fd:"'Archivo',system-ui,sans-serif",
- mur:{c:'#FF8FB8',d:'#B33A6E',x:'#3E0F24'},headerSlot:'.hd [data-a=cfg]',
+ bg:'#050D24',bg2:'#0B1E4B',act:'#FF7A1A',act2:'#FFA347',fb:"'Archivo',system-ui,sans-serif",fd:"'Archivo',system-ui,sans-serif",
+ mur:{c:'#E8B84B',d:'#16336E',x:'#050D24'},headerSlot:'.hd [data-a=cfg]',
  tipos:{racha:'racha',campeonato:'campeonato',quadra:'quadra'},
  exemplo:{racha:'Ex.: Racha de terça no Parque',campeonato:'Ex.: Copa de Verão 3x3',quadra:'Ex.: Quadra do Bar do Zé'},
  exConv:'Ex.: Racha confirmado, chega 15 min antes',
  perfis:[
-  {k:'org',n:'Organizador do racha',curto:'Organizador',d:'Lista de presença, sorteio dos times, placar e cobrança',i:'whistle',c:'#3DDC97',cria:'racha',tabs:['ini','rac','gal','ran','con','mur']},
-  {k:'galera',n:'Jogador',curto:'Jogador',d:'Entra no grupo do racha, confirma presença e vê os avisos',i:'user',c:'#7CC4FF',tabs:['mur','rac','ran']},
-  {k:'camp',n:'Organizador de campeonato',curto:'Campeonato',d:'Chama as equipes, monta os jogos e manda os avisos',i:'trophy',c:'#FFC94D',cria:'campeonato',tabs:['ini','rac','gal','ran','con','mur']},
-  {k:'bar',n:'Dono da quadra ou bar',curto:'Dono da quadra',d:'Divulga horários, chama a galera e passa o placar na TV',i:'store',c:'#2ED3C6',cria:'quadra',tabs:['mur','ini','rac','con']}],
+  {k:'org',n:'Organizador do racha',curto:'Organizador',d:'Lista de presença, sorteio dos times, placar e cobrança',i:'whistle',c:'#FF7A1A',cria:'racha',tabs:['ini','rac','gal','ran','con','mur']},
+  {k:'galera',n:'Jogador',curto:'Jogador',d:'Entra no grupo do racha, confirma presença e vê os avisos',i:'user',c:'#E8B84B',tabs:['mur','rac','ran']},
+  {k:'camp',n:'Organizador de campeonato',curto:'Campeonato',d:'Chama as equipes, monta os jogos e manda os avisos',i:'trophy',c:'#E8B84B',cria:'campeonato',tabs:['ini','rac','gal','ran','con','mur']},
+  {k:'bar',n:'Dono da quadra ou bar',curto:'Dono da quadra',d:'Divulga horários, chama a galera e passa o placar na TV',i:'store',c:'#FFA347',cria:'quadra',tabs:['mur','ini','rac','con']}],
  rerender:()=>{render()},go:t=>{V.tab=t;render();scrollTo(0,0)},
  onGroup:g=>{if(S.grupo.nome==='Meu racha'){S.grupo.nome=g.nome;save()}}};
 </script>
