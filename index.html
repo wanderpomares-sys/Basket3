@@ -14,7 +14,7 @@
 --rim:#FF7A1A;--rim2:#FFA347;
 --ini:#B4A6FF;--rac:#3DDC97;--gal:#7CC4FF;--ran:#FFC94D;--con:#2ED3C6;--wa:#3FD26B;
 --ini-d:#4A35C2;--rac-d:#0F7A50;--gal-d:#1D62C9;--ran-d:#A8700A;--con-d:#0B807A;
---ini-x:#22175E;--rac-x:#073D29;--gal-x:#0C2E66;--ran-x:#4D3304;--con-x:#053C3A;
+--ini-x:#22175E;--rac-x:#073D29;--gal-x:#0C2E66;--ran-x:#4D3304;--con-x:#053C3A;--mur:#FF8FB8;--mur-d:#B33A6E;--mur-x:#3E0F24;
 --ok:#3DDC97;--bad:#FF8A80;--warn:#FFC94D;
 --fd:'Archivo',system-ui,sans-serif;--c:var(--ini);--cd:var(--ini-d);--cx:var(--ini-x);
 --glass:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
@@ -29,6 +29,7 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vie
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.09;mix-blend-mode:overlay;
 background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 body[data-area=ini]{--c:var(--ini);--cd:var(--ini-d);--cx:var(--ini-x)}body[data-area=rac]{--c:var(--rac);--cd:var(--rac-d);--cx:var(--rac-x)}body[data-area=gal]{--c:var(--gal);--cd:var(--gal-d);--cx:var(--gal-x)}body[data-area=ran]{--c:var(--ran);--cd:var(--ran-d);--cx:var(--ran-x)}body[data-area=con]{--c:var(--con);--cd:var(--con-d);--cx:var(--con-x)}
+body[data-area=mur]{--c:var(--mur);--cd:var(--mur-d);--cx:var(--mur-x)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--rim2);outline-offset:2px}
@@ -170,7 +171,7 @@ tr:nth-child(1) .rk{background:var(--ran);color:var(--ink)}tr:nth-child(2) .rk{b
 .pay button.pg{background:rgba(61,220,151,.14);color:var(--ok);border-color:rgba(61,220,151,.35)}
 /* menu */
 nav{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
-nav .in{pointer-events:auto;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px;border-radius:24px;background:rgba(6,18,46,.78);backdrop-filter:blur(16px);border:1px solid var(--edge);box-shadow:0 18px 40px -16px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+nav .in{pointer-events:auto;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:2px;padding:6px;border-radius:24px;background:rgba(6,18,46,.78);backdrop-filter:blur(16px);border:1px solid var(--edge);box-shadow:0 18px 40px -16px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
 nav button{position:relative;border:0;background:transparent;border-radius:18px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 11.5px var(--fd);color:var(--mut)}
 nav button svg{width:22px;height:22px}
 nav button.on{background:color-mix(in srgb,var(--nc) 16%,transparent);color:var(--nc)}
@@ -196,6 +197,23 @@ nav button.on:after{content:"";position:absolute;top:5px;width:16px;height:3px;b
 .note{font-size:12.5px;color:var(--mut);margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:58px}}
+/* computador e notebook: menu na lateral e conteúdo em duas colunas */
+@media (min-width:1000px){
+ body{padding-left:248px}
+ .hd,main{max-width:1120px}
+ main{padding:22px 28px 48px}
+ nav{top:0;bottom:0;right:auto;width:248px;padding:18px 14px 24px;display:flex;flex-direction:column}
+ nav:before{content:"";display:block;height:52px}
+ nav .in{max-width:none;margin:0;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:22px}
+ nav button{flex-direction:row;justify-content:flex-start;gap:12px;min-height:50px;padding:0 16px;font-size:15px}
+ nav button.on:after{left:6px;top:14px;width:3px;height:22px}
+ nav button[data-bsk-dot]:before{right:12px;top:20px}
+ #v.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}
+ #v.cols>*{grid-column:1/-1}
+ #v.cols>.card{grid-column:auto}
+ .hero h1{font-size:64px}
+ #toast{left:calc(50% + 124px)}
+}
 </style>
 </head>
 <body data-area="ini">
@@ -218,6 +236,7 @@ const MODOS={'3x3':{n:3,pts:[[1,'Dentro do arco'],[2,'De fora']],alvos:[11,15,21
 const I={
 home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
 ball:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 2.4 3 10.4 0 12.8M18.4 5.6c-3 2.4-3 10.4 0 12.8"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
 users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.8-.3 5 1.3 5.6 4.4"/>',
 trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/>',
 wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/><path d="M6 6l9-3 1 3"/>',
@@ -297,7 +316,8 @@ const allHist=()=>[...S.temp.flatMap(x=>x.hist),...dia().hist];
 const vit=id=>dia().hist.filter(h=>(h.a===id&&h.w==='a')||(h.b===id&&h.w==='b')).length;
 
 /* ---------- telas ---------- */
-const AREAS=[['ini','Início','home'],['rac','Racha','ball'],['gal','Galera','users'],['ran','Ranking','trophy'],['con','Contas','wallet']];
+const AREAS=[['ini','Início','home'],['rac','Racha','ball'],['gal','Galera','users'],['ran','Ranking','trophy'],['con','Contas','wallet'],['mur','Grupo','chat']];
+const tabsOn=()=>{const all=AREAS.map(a=>a[0]);return window.BSK?BSK.tabs(all):all.filter(k=>k!=='mur')};
 function hero(tag,icon,title,sub,ghost){return`<section class="hero"><span class="ghost" aria-hidden="true">${ghost||''}</span><svg class="court" viewBox="0 0 200 130" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 0v22a90 90 0 0 0 180 0V0"/><rect x="70" y="0" width="60" height="70"/><circle cx="100" cy="70" r="30"/><circle cx="100" cy="14" r="6"/></svg><span class="tag">${ic(icon)}${tag}</span><h1>${title}</h1><p>${sub}</p></section>`}
 function regrasTxt(){const c=S.cfg;return`${c.modo} ${c.alvo?'até '+c.alvo+' pontos':'sem placar-alvo'}${c.min?' ou '+c.min+' minutos':''}. ${c.regra==='fica'?'Quem ganha fica'+(c.maxSeg?' e descansa depois de '+c.maxSeg+' vitórias':''):'Todos os times rodam'}.`}
 
@@ -384,8 +404,10 @@ function viewCon(){const nc=V.cobr;let rec=0,falta=0;S.cobr.forEach(c=>{const pp
   if(!S.grupo.pix)h+=`<p class="note">Coloque sua chave Pix nos ajustes para ela ir junto na cobrança.</p>`;
   return h}
 
-function render(){document.body.dataset.area=V.tab;$('#gname').textContent=S.grupo.nome;
-  $('#nav').innerHTML=AREAS.map(([k,n,i])=>`<button class="${V.tab===k?'on':''}" style="--nc:var(--${k})" data-go="${k}" aria-current="${V.tab===k?'page':'false'}">${ic(i)}${n}</button>`).join('');
+function render(){const on=tabsOn();if(!on.includes(V.tab))V.tab=on[0];document.body.dataset.area=V.tab;$('#gname').textContent=(window.BSK&&BSK.grupo()&&BSK.grupo().nome)||S.grupo.nome;
+  $('#nav').style.setProperty('--n',on.length);$('#nav').innerHTML=AREAS.filter(a=>on.includes(a[0])).map(([k,n,i])=>`<button class="${V.tab===k?'on':''}" style="--nc:var(--${k})" data-go="${k}" aria-current="${V.tab===k?'page':'false'}">${ic(i)}${n}</button>`).join('');
+  $('#v').className=(V.tab==='ini'||V.tab==='gal'||V.tab==='con')?'cols':'';
+  if(V.tab==='mur'){BSK.render($('#v'));renderTV();return}
   const y=scrollY;$('#v').innerHTML=({ini:viewIni,rac:viewRac,gal:viewGal,ran:viewRan,con:viewCon})[V.tab]();
   if(V.keep)scrollTo(0,y);V.keep=false;
   const j=dia().jogo;if(j){const k=j.seq+':'+j.pa+':'+j.pb;if(V.sk&&V.sk.seq===j.seq){if(j.pa!==V.sk.pa)document.querySelectorAll('[data-sk=a]').forEach(e=>e.classList.add('bump'));if(j.pb!==V.sk.pb)document.querySelectorAll('[data-sk=b]').forEach(e=>e.classList.add('bump'))}V.sk={seq:j.seq,pa:j.pa,pb:j.pb}}
@@ -490,5 +512,22 @@ function encerrarSilencioso(){const _t=window.toast,_r=window.render,_v=window.v
 S=load();save();render();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
+<script>
+window.BSK_CFG={app:'b3',nome:'Basket3',nomeHtml:'Basket<b>3</b>',
+ bg:'#06122E',bg2:'#0B2466',act:'#FF7A1A',act2:'#FFA347',fb:"'Archivo',system-ui,sans-serif",fd:"'Archivo',system-ui,sans-serif",
+ mur:{c:'#FF8FB8',d:'#B33A6E',x:'#3E0F24'},headerSlot:'.hd [data-a=cfg]',
+ tipos:{racha:'racha',campeonato:'campeonato',quadra:'quadra'},
+ exemplo:{racha:'Ex.: Racha de terça no Parque',campeonato:'Ex.: Copa de Verão 3x3',quadra:'Ex.: Quadra do Bar do Zé'},
+ exConv:'Ex.: Racha confirmado, chega 15 min antes',
+ perfis:[
+  {k:'org',n:'Organizador do racha',curto:'Organizador',d:'Lista de presença, sorteio dos times, placar e cobrança',i:'whistle',c:'#3DDC97',cria:'racha',tabs:['ini','rac','gal','ran','con','mur']},
+  {k:'galera',n:'Jogador',curto:'Jogador',d:'Entra no grupo do racha, confirma presença e vê os avisos',i:'user',c:'#7CC4FF',tabs:['mur','rac','ran']},
+  {k:'camp',n:'Organizador de campeonato',curto:'Campeonato',d:'Chama as equipes, monta os jogos e manda os avisos',i:'trophy',c:'#FFC94D',cria:'campeonato',tabs:['ini','rac','gal','ran','con','mur']},
+  {k:'bar',n:'Dono da quadra ou bar',curto:'Dono da quadra',d:'Divulga horários, chama a galera e passa o placar na TV',i:'store',c:'#2ED3C6',cria:'quadra',tabs:['mur','ini','rac','con']}],
+ rerender:()=>{render()},go:t=>{V.tab=t;render();scrollTo(0,0)},
+ onGroup:g=>{if(S.grupo.nome==='Meu racha'){S.grupo.nome=g.nome;save()}}};
+</script>
+<script src="conta.js" defer></script>
 </body>
 </html>
