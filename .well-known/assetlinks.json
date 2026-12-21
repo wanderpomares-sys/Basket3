@@ -1,11 +1,14 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "br.com.basket3.www.app",
       "sha256_cert_fingerprints": [
-        "09:7D:9B:37:34:FE:5E:FA:1A:8E:69:4B:53:03:F4:B3:72:CD:C5:5D:8D:B9:62:8D:46:C4:5E:9B:9B:E4:BF:6A"
+        "09:7D:9B:37:34:FE:5E:FA:1A:8E:69:4B:53:03:F4:B3:72:CD:C5:5D:8D:B9:62:8D:46:C4:5E:9B:9B:E4:BF:6A",
+        "D6:A9:27:33:A1:8A:60:5A:AF:96:C8:A5:14:26:1E:B8:4B:FD:88:E9:9E:0C:4E:BD:BE:40:A2:73:1C:3E:F1:E1"
       ]
     }
   }
