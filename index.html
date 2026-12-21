@@ -614,5 +614,84 @@ window.BSK_CFG={app:'b3',legal:true,nome:'Basket3',nomeHtml:'Basket<b>3</b>',
  onGroup:g=>{if(S.grupo.nome==='Meu racha'){S.grupo.nome=g.nome;save()}}};
 </script>
 <script src="conta.js" defer></script>
+<!-- Orientador Basket3: guia passo a passo por perfil, desativável -->
+<style>
+#ori3{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:80;max-width:560px;margin:0 auto;
+ background:linear-gradient(160deg,#132456,#050D24);border:1px solid rgba(232,184,75,.65);border-radius:22px;
+ padding:16px 16px 12px;color:#F7EFDA;box-shadow:0 24px 50px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14);font-family:'Archivo',system-ui,sans-serif}
+#ori3[hidden],#ori3btn[hidden]{display:none}
+#ori3 .ori-tag{display:inline-flex;gap:6px;align-items:center;font:800 11px 'Archivo';letter-spacing:.6px;text-transform:uppercase;color:#E8B84B}
+#ori3 h3{margin:6px 0 4px;font:900 italic 22px/1.1 'Archivo';color:#FFF8E7}
+#ori3 p{margin:0;color:#D8DEEE;font-size:15px;line-height:1.45}
+#ori3 .ori-dots{display:flex;gap:5px;margin:12px 0 10px}#ori3 .ori-dots i{height:4px;flex:1;border-radius:4px;background:rgba(255,255,255,.16)}#ori3 .ori-dots i.on{background:linear-gradient(90deg,#E8B84B,#FF7A1A)}
+#ori3 .ori-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#ori3 button{font:800 14px 'Archivo';border-radius:13px;min-height:44px;padding:0 16px;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#F7EFDA}
+#ori3 button.pri{background:linear-gradient(180deg,#FFA347,#FF7A1A);color:#1A0B00;border:0;flex:1}
+#ori3 button.link{background:none;border:0;color:#A9BBE6;text-decoration:underline;min-height:36px;padding:0 6px;font-weight:700}
+#ori3btn{position:fixed;left:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:80;width:44px;height:44px;border-radius:50%;
+ border:1px solid rgba(232,184,75,.7);background:rgba(5,13,36,.92);color:#E8B84B;font:900 19px 'Archivo';cursor:pointer;box-shadow:0 12px 26px -12px rgba(0,0,0,.8)}
+.ori-destaque{outline:3px solid #E8B84B!important;outline-offset:3px;animation:oriPulso 1.2s ease-in-out infinite}
+@keyframes oriPulso{0%,100%{outline-color:#E8B84B}50%{outline-color:#FF7A1A}}
+</style>
+<script>
+(function(){'use strict';
+var KEY='basket3.orientador';
+var PASSOS={
+ org:[['gal','1 · Cadastre a galera','Comece pela Galera: nome, nível de 1 a 5 e posição de cada jogador. É isso que deixa o sorteio equilibrado.','[data-a="eNew"]'],
+      ['rac','2 · Marque quem veio','No Racha, toque nos nomes de quem chegou e confira as regras de hoje (pontos, tempo e quem ganha fica).','[data-a="pres"]'],
+      ['rac','3 · Sorteie os times','Toque em Sortear os times. O app monta os times equilibrados e a fila de quem entra depois.','[data-a="sortear"]'],
+      ['rac','4 · Marque o placar','A cada cesta, toque nos pontos do time e depois em quem fez. Falta e desfazer ficam logo abaixo.','.pb'],
+      ['ran','5 · Veja o ranking','O Ranking mostra vitórias e pontos de hoje e da temporada. Ao encerrar o dia, ele guarda tudo.','[data-a="rk"]'],
+      ['con','6 · Rateie a quadra','Em Contas, crie a cobrança, marque quem pagou e cobre o restante no grupo com o Pix.','[data-a="cNew"]']],
+ galera:[['mur','1 · Entre no grupo','No Grupo você recebe os avisos e as convocações do racha. Confirme sua presença por aqui.',''],
+      ['rac','2 · Veja times e placar','No Racha você acompanha os times sorteados, a fila e o placar ao vivo.','.hero'],
+      ['ran','3 · Confira o ranking','No Ranking dá pra ver suas vitórias e pontos de hoje e da temporada.','[data-a="rk"]']],
+ camp:[['gal','1 · Cadastre os jogadores','Comece pela Galera: nome, nível e posição. Times equilibrados começam por aqui.','[data-a="eNew"]'],
+      ['mur','2 · Chame as equipes','No Grupo, mande os avisos e convocações do campeonato para todo mundo.',''],
+      ['rac','3 · Presença e sorteio','No Racha, marque quem veio, confira as regras e sorteie os times.','[data-a="sortear"]'],
+      ['rac','4 · Placar ao vivo','Marque os pontos de cada time e quem fez a cesta. A fila anda sozinha.','.pb'],
+      ['ran','5 · Ranking do campeonato','Acompanhe vitórias e pontos no Ranking, de hoje ou da temporada.','[data-a="rk"]'],
+      ['con','6 · Contas em dia','Em Contas você divide a quadra e a premiação, marcando quem já pagou.','[data-a="cNew"]']],
+ bar:[['mur','1 · Divulgue os horários','No Grupo você avisa a galera dos horários livres e chama o pessoal pra quadra.',''],
+      ['rac','2 · Acompanhe o racha','No Racha ficam presença, times sorteados, fila e placar do dia.','.hero'],
+      ['rac','3 · Placar na TV','Com o jogo rolando, toque em Modo TV e passe o placar grande na tela do bar.','[data-a="tv"]'],
+      ['con','4 · Acerte as contas','Em Contas você controla o rateio da quadra e quem já pagou.','[data-a="cNew"]']]};
+var NOMES={org:'Organizador',galera:'Jogador',camp:'Campeonato',bar:'Dono da quadra'};
+function ler(k){try{var v=localStorage.getItem(k);return v==null?null:JSON.parse(v)}catch(e){return null}}
+function perfil(){var p=ler('bsk.b3.perfil');return PASSOS[p]?p:'org'}
+var st=ler(KEY)||{};var passo=Math.min(st.passo||0,99);var fechado=false;
+var box=document.createElement('section');box.id='ori3';box.setAttribute('aria-label','Orientador do Basket3');
+var btn=document.createElement('button');btn.id='ori3btn';btn.type='button';btn.textContent='?';btn.title='Abrir o orientador';btn.setAttribute('aria-label','Abrir o orientador');
+document.body.appendChild(box);document.body.appendChild(btn);
+function salvar(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function limparDestaque(){document.querySelectorAll('.ori-destaque').forEach(function(e){e.classList.remove('ori-destaque')})}
+function ocupado(){var ov=document.querySelector('.bsk-ov');return (ov&&!ov.hidden)||document.getElementById('tvl')||document.querySelector('.dlg')}
+function pintar(){
+  var passos=PASSOS[perfil()];passo=Math.max(0,Math.min(passo,passos.length-1));
+  var aberto=!st.off&&!st.done&&!fechado;
+  box.hidden=!aberto||ocupado();btn.hidden=aberto;
+  if(!aberto){limparDestaque();return}
+  var p=passos[passo];
+  box.innerHTML='<span class="ori-tag">🏀 Orientador · '+(NOMES[perfil()]||'')+' · passo '+(passo+1)+' de '+passos.length+'</span>'+
+   '<h3>'+p[1]+'</h3><p>'+p[2]+'</p>'+
+   '<div class="ori-dots">'+passos.map(function(_,i){return '<i class="'+(i<=passo?'on':'')+'"></i>'}).join('')+'</div>'+
+   '<div class="ori-row">'+(passo>0?'<button type="button" data-ori="voltar">Voltar</button>':'')+
+   '<button type="button" class="pri" data-ori="ir">'+(passo===passos.length-1?'Concluir':'Ir para esta tela →')+'</button></div>'+
+   '<div class="ori-row" style="margin-top:4px"><button type="button" class="link" data-ori="agora">Agora não</button>'+
+   '<button type="button" class="link" data-ori="off">Desativar orientador</button></div>';
+}
+function destacar(sel){limparDestaque();if(!sel)return;setTimeout(function(){var el=document.querySelector(sel);if(el){el.classList.add('ori-destaque');el.scrollIntoView({block:'center',behavior:'smooth'})}},350)}
+box.addEventListener('click',function(e){var b=e.target.closest('[data-ori]');if(!b)return;var a=b.dataset.ori;var passos=PASSOS[perfil()];
+  if(a==='voltar'){passo--;st.passo=passo;salvar();pintar();return}
+  if(a==='agora'){fechado=true;limparDestaque();pintar();return}
+  if(a==='off'){st.off=true;salvar();limparDestaque();pintar();return}
+  if(a==='ir'){var p=passos[passo];var nav=document.querySelector('#nav [data-go="'+p[0]+'"]');if(nav)nav.click();
+    if(passo===passos.length-1){st.done=true;st.passo=0;salvar();limparDestaque();pintar();return}
+    passo++;st.passo=passo;salvar();pintar();destacar(passos[passo][3]);}});
+btn.addEventListener('click',function(){st.off=false;st.done=false;fechado=false;passo=0;st.passo=0;salvar();pintar()});
+setInterval(function(){if(!box.hidden&&ocupado())box.hidden=true;else if(box.hidden&&!st.off&&!st.done&&!fechado&&!ocupado())pintar()},800);
+pintar();
+})();
+</script>
 </body>
 </html>
