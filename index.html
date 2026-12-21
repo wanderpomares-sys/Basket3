@@ -522,7 +522,7 @@ function dlgCfg(){const c=S.cfg,g=S.grupo,m=MODOS[c.modo];const seg=(k,opts)=>`<
   ${c.regra==='fica'?`<div class="lbl">Quem ganha descansa depois de</div>${seg('maxSeg',[[0,'Nunca'],[2,'2 vitórias'],[3,'3 vitórias']])}`:''}
   <div class="lbl">Relógio de ataque de 12 segundos</div>${seg('shot',[[0,'Desligado'],[1,'Ligado']])}
   <button class="btn pri full big" data-a="cfgOk" style="margin-top:18px">Pronto</button>
-  <button class="btn dang full" data-a="zerar" style="margin-top:8px">${V.confirm==='zerar'?'Toque de novo: apaga tudo e começa do zero':'Apagar o exemplo e começar do zero'}</button><p class="note" style="text-align:center"><a href="privacidade.html" style="color:var(--mut)">Política de privacidade</a> · versão 0.4</p></div>`;
+  <button class="btn dang full" data-a="zerar" style="margin-top:8px">${V.confirm==='zerar'?'Toque de novo: apaga tudo e começa do zero':'Apagar o exemplo e começar do zero'}</button><p class="note" style="text-align:center"><a href="privacidade.html" style="color:var(--mut)">Política de privacidade</a> · <a href="termos.html" style="color:var(--mut)">Termos</a> · <a href="excluir-conta.html" style="color:var(--mut)">Excluir conta</a> · versão 0.4</p></div>`;
   ($('#dlg')||{remove(){}}).remove();document.body.appendChild(el)}
 function readCfg(){if(!$('#gN'))return;S.grupo.nome=$('#gN').value.trim()||'Meu racha';S.grupo.quando=$('#gQ').value.trim();S.grupo.local=$('#gL').value.trim();S.grupo.pix=$('#gP').value.trim()}
 
@@ -599,7 +599,7 @@ S=load();save();render();
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname)){let _swr=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(_swr)return;_swr=true;location.reload()});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" defer></script>
 <script>
-window.BSK_CFG={app:'b3',nome:'Basket3',nomeHtml:'Basket<b>3</b>',
+window.BSK_CFG={app:'b3',legal:true,nome:'Basket3',nomeHtml:'Basket<b>3</b>',
  bg:'#050D24',bg2:'#0B1E4B',act:'#FF7A1A',act2:'#FFA347',fb:"'Archivo',system-ui,sans-serif",fd:"'Archivo',system-ui,sans-serif",
  mur:{c:'#E8B84B',d:'#16336E',x:'#050D24'},headerSlot:'.hd [data-a=cfg]',
  tipos:{racha:'racha',campeonato:'campeonato',quadra:'quadra'},
