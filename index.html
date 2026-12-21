@@ -251,6 +251,7 @@ body:before{opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://
 header{background:linear-gradient(180deg,rgba(11,30,75,.92),rgba(5,13,36,.72));border-bottom:1px solid rgba(232,184,75,.45)}
 .brand{color:var(--tx)}
 .ib{border-color:rgba(232,184,75,.35);color:var(--gold2)}
+@media(max-width:520px){.hd{gap:8px;padding:10px 12px}.brand{min-width:0;flex:0 1 auto;font-size:24px;gap:7px}.brand img{width:30px;height:30px}.brand small{min-width:0;flex:1 1 auto;max-width:none}.hd>.ib{width:40px;height:40px}}
 .hero{background:
  radial-gradient(85% 130% at 88% -10%,rgba(255,214,140,.30),transparent 55%),
  radial-gradient(60% 90% at 0% 110%,rgba(255,122,26,.16),transparent 60%),
@@ -427,7 +428,7 @@ function viewIni(){const d=dia(),st=stats(allHist()),pres=d.pres.length;
   let next;if(d.jogo){const j=d.jogo;next=`<h3>${bdg('ball','var(--rim)')}Jogo ${j.seq} em quadra</h3><p class="mut" style="margin:0 0 12px">${esc(T(j.a).nome)} ${j.pa} x ${j.pb} ${esc(T(j.b).nome)}</p><button class="btn pri full big" data-go="rac">${ic('ball')}Abrir o placar</button>`}
   else if(d.times.length){next=`<h3>${bdg('flag','var(--rim)')}Racha de hoje encerrado na quadra</h3><p class="mut" style="margin:0 0 12px">${d.hist.length} jogos no placar do dia.</p><button class="btn pri full big" data-go="rac">${ic('ball')}Ver o dia</button>`}
   else next=`<h3>${bdg('shuffle','var(--rim)')}Próximo passo</h3><p class="mut" style="margin:0 0 12px">${pres?pres+' marcados como presentes. Confira a lista e sorteie os times.':'Marque quem veio e sorteie os times.'}</p><button class="btn pri full big" data-go="rac">${ic('shuffle')}${pres?'Sortear os times':'Marcar presença'}</button>`;
-  return hero('Início','home',esc(S.grupo.nome),`${esc(S.grupo.quando)}${S.grupo.local?', '+esc(S.grupo.local):''}.<br>${regrasTxt()}`,S.cfg.modo)+
+  return hero('Início','home',esc(S.grupo.nome),`${esc(S.grupo.quando)}${S.grupo.local?', '+esc(S.grupo.local):''}.<br>${regrasTxt()}`,S.cfg.modo)+(window.BSK&&BSK.instCard?BSK.instCard():'')+
   `<div class="kpis"><div class="k" style="--kc:var(--rac)">${ic('users').replace('<svg','<svg class="ki"')}<b>${pres}</b><span>presentes hoje</span></div><div class="k" style="--kc:var(--gal)">${ic('ball').replace('<svg','<svg class="ki"')}<b>${d.hist.length}</b><span>jogos hoje</span></div><div class="k" style="--kc:var(--ran)">${ic('trophy').replace('<svg','<svg class="ki"')}<b>${S.temp.length+(d.hist.length?1:0)}</b><span>rachas na temporada</span></div><div class="k" style="--kc:${deve?'var(--bad)':'var(--ok)'}">${ic('wallet').replace('<svg','<svg class="ki"')}<b>${brl(deve)}</b><span>falta receber</span></div></div>
   <div class="card hot">${next}</div>
   ${rei?`<div class="card" style="--cc:var(--ran)"><h3>${bdg('trophy')}Rei da quadra</h3><p style="margin:0"><b>${esc(P(rei.id).nome)}</b> <br><span class="mut">${rei.v} vitórias em ${rei.j} jogos e ${rei.pts} pontos</span></p><button class="btn full" data-go="ran" style="margin-top:12px;--bc:var(--ran)">${ic('trophy')}Ver o ranking</button></div>`:''}
