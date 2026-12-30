@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Basket3 · Racha de basquete",
+  "name": "Basket3: racha de basquete 3x3 e 5x5, sorteio de times e placar",
   "short_name": "Basket3",
-  "description": "Racha de basquete 3x3 e 5x5: presença, sorteio equilibrado, placar, fila de quem ganha fica, ranking e rateio da quadra.",
+  "description": "Racha de basquete 3x3 e 5x5: convite por link sem cadastro, sorteio de times equilibrados, placar quem ganha fica, Modo TV, ranking e rateio da quadra com Pix copia e cola.",
   "lang": "pt-BR",
   "start_url": "/",
   "scope": "/",
@@ -11,7 +11,8 @@
   "background_color": "#050D24",
   "theme_color": "#050D24",
   "categories": [
-    "sports"
+    "sports",
+    "entertainment"
   ],
   "icons": [
     {
